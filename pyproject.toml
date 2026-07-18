@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queuectl"
+version = "1.0.0"
+description = "A CLI-based background job queue system with retry logic, dead letter queue, and SQLite persistence."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "QueueCTL Team"}]
+
+dependencies = [
+    "typer[all]>=0.9",
+    "pydantic>=2.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+queuectl = "queuectl.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["queuectl*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
